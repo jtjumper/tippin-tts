@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Tippin TTS
+Exec=tippin-tts
+Icon=tippin-tts
+Type=Application
+Categories=Audio;AudioVideo;
+Comment=English text to speech with Kokoro v1
+Terminal=false

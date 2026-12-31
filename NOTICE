@@ -1,0 +1,86 @@
+Tippin TTS
+Copyright (c) 2026 John Tippin
+
+Tippin TTS is a text-to-speech application. It does not train a model.
+Speech is synthesized by Kokoro-82M v1.0. Keep this notice, and the
+licenses/ directory, with any copy of the application, including the AppImage.
+
+KOKORO-82M
+  License: Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+  Author: hexgrad
+  Model card: https://huggingface.co/hexgrad/Kokoro-82M
+  Source: https://github.com/hexgrad/kokoro
+  Trained by: @rzvzn
+  Architected on StyleTTS 2 by Aaron (Yinghao) Li and co-authors
+  https://github.com/yl4579/StyleTTS2
+  StyleTTS 2 license: MIT
+  Copyright (c) 2023 Aaron (Yinghao) Li
+  The above copyright notice and the MIT permission notice are in
+  licenses/MIT-StyleTTS2.txt and must stay with copies of that work.
+
+  Papers:
+    StyleTTS 2: https://arxiv.org/abs/2306.07691
+    iSTFTNet: https://arxiv.org/abs/2203.02395
+
+  Acknowledgements published on the Kokoro model card:
+    @yl4579 for architecting StyleTTS 2.
+    @Pendrokar for adding Kokoro as a contender in the TTS Spaces Arena.
+    Everyone who contributed synthetic training data.
+    All compute sponsors.
+
+  Creative Commons audio the Kokoro model card says was used to train v1.0:
+    Koniwa, subset tnc. Under 1 hour. CC BY 3.0.
+      https://github.com/koniwa/koniwa
+      https://creativecommons.org/licenses/by/3.0/deed.ja
+    SIWIS. Under 11 hours. CC BY 4.0.
+      https://datashare.ed.ac.uk/handle/10283/2353
+      https://creativecommons.org/licenses/by/4.0/
+
+  Kokoro is a Japanese word meaning heart or spirit.
+
+KOKORO-JS
+  Used by the browser desk.
+  License: Apache License, Version 2.0
+  Author: hexgrad
+  https://github.com/hexgrad/kokoro
+  https://www.npmjs.com/package/kokoro-js
+  Browser weights: onnx-community/Kokoro-82M-v1.0-ONNX
+  https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+
+KOKORO-ONNX
+  Used by the desktop application to run the Kokoro v1.0 ONNX weights.
+  License: MIT
+  Copyright (c) 2025 github.com/thewh1teagle
+  https://github.com/thewh1teagle/kokoro-onnx
+  The above copyright notice and the MIT permission notice are in
+  licenses/MIT-kokoro-onnx.txt and must stay with copies of that work.
+  ONNX files: kokoro-v1.0.onnx and voices-v1.0.bin from the kokoro-onnx
+  model-files-v1.1 release. Those weights are Kokoro, Apache-2.0.
+
+MISAKI
+  G2P library used by Kokoro.
+  License: Apache License, Version 2.0
+  https://github.com/hexgrad/misaki
+
+PHONEMIZER AND ESPEAK-NG
+  The desktop application loads espeak-ng through phonemizer and
+  espeakng-loader. Those components are GNU GPL version 3, not Apache.
+  phonemizer: https://github.com/bootphon/phonemizer
+  espeak-ng: https://github.com/espeak-ng/espeak-ng
+  The GPL-3 text is licenses/GPL-3.0.txt. espeak-ng corresponding source
+  is the upstream repository above. The library file shipped inside the
+  AppImage is the build published by the espeakng-loader package.
+
+PYSIDE6 AND QT
+  The desktop interface uses PySide6, which is licensed under the GNU
+  LGPL version 3. Qt is also available under the GNU LGPL version 3.
+  https://doc.qt.io/qtforpython-6/licenses.html
+  https://www.qt.io/licensing/
+
+ONNX RUNTIME
+  License: MIT
+  https://github.com/microsoft/onnxruntime
+
+A copy of the Apache License 2.0 is licenses/Apache-2.0.txt.
+That copy covers Kokoro-82M, kokoro-js, and misaki.

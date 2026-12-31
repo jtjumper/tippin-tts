@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+packaging/work/
+packaging/AppDir/
+*.AppImage
+.local/
