@@ -82,5 +82,11 @@ ONNX RUNTIME
   License: MIT
   https://github.com/microsoft/onnxruntime
 
+LIBGLVND
+  The AppImage includes libEGL.so.1 from libglvnd 1.6.0 so Qt can open a window.
+  Copyright 2013-2017 NVIDIA Corporation, and other holders named in
+  licenses/libglvnd-copyright.txt. The library itself is MIT.
+  https://gitlab.freedesktop.org/glvnd/libglvnd
+
 A copy of the Apache License 2.0 is licenses/Apache-2.0.txt.
 That copy covers Kokoro-82M, kokoro-js, and misaki.

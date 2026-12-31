@@ -34,7 +34,7 @@ PY
 fi
 
 "$WORK/python/bin/python3" -m pip install --upgrade pip
-"$WORK/python/bin/python3" -m pip install PySide6 kokoro-onnx
+"$WORK/python/bin/python3" -m pip install 'PySide6_Essentials==6.12.1' shiboken6 kokoro-onnx
 
 rm -rf "$APP"
 mkdir -p "$APP/usr/share/tippin-tts/licenses"

@@ -155,6 +155,9 @@ https://github.com/espeak-ng/espeak-ng
 
 Interface: PySide6 and Qt, GNU LGPL version 3.
 Runtime: ONNX Runtime, MIT.
+The AppImage also includes libEGL from libglvnd, MIT.
+Copyright 2013-2017 NVIDIA Corporation.
+https://gitlab.freedesktop.org/glvnd/libglvnd
 
 The licenses/ directory shipped with Tippin TTS contains the Apache-2.0,
 MIT, and GPL-3 texts. Keep them with any copy of this program.
