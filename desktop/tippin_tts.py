@@ -3,9 +3,9 @@
 
     pip install -r requirements.txt
 
-The first Run downloads kokoro-v1.0.onnx and voices-v1.0.bin into
-~/.local/share/tippin-tts. Attribution for Kokoro and the other
-components is under Notices. See NOTICE next to this file.
+The first Run downloads kokoro-v1.0.onnx and voices-v1.0.bin into the
+Tippin TTS data folder (on Windows, %LOCALAPPDATA%\TippinTTS). Attribution
+for Kokoro and the other components is under Notices.
 """
 
 from __future__ import annotations
@@ -32,7 +32,18 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+def _bundle_dir() -> Path:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        return Path(meipass)
+    return Path(__file__).resolve().parent
+
+
 def _data_dir() -> Path:
+    if os.name == "nt":
+        base = os.environ.get("LOCALAPPDATA")
+        root = Path(base) if base else Path.home() / "AppData" / "Local"
+        return root / "TippinTTS"
     base = os.environ.get("XDG_DATA_HOME")
     root = Path(base) if base else Path.home() / ".local" / "share"
     return root / "tippin-tts"
@@ -117,10 +128,14 @@ def _write_wav(path: str, samples, rate: int) -> None:
 
 
 def _notice_text() -> str:
-    for name in ("NOTICE", "NOTICE.txt"):
-        sibling = Path(__file__).resolve().parent / name
-        if sibling.is_file():
-            return sibling.read_text(encoding="utf-8")
+    folders = [_bundle_dir()]
+    if getattr(sys, "frozen", False):
+        folders.append(Path(sys.executable).resolve().parent)
+    for folder in folders:
+        for name in ("NOTICE", "NOTICE.txt"):
+            path = folder / name
+            if path.is_file():
+                return path.read_text(encoding="utf-8")
     return NOTICE_FALLBACK
 
 
